@@ -1,8 +1,8 @@
-# Deep Learning from Scratch — NumPy to PyTorch CNN / VAE
+# Neural networks from NumPy to PyTorch
 
-A  graduate-level deep learning exercises, progressing from raw NumPy implementations to PyTorch-based CNNs and variational autoencoders.
+Follow the transition from array operations to trainable neural networks. The experiments cover convolutional image classifiers and variational autoencoders, connecting prediction with image generation.
 
-## Highlights
+## What’s inside
 
 - **NumPy-first fundamentals**: linear classification, gradient descent and backpropagation implemented by hand before touching a deep learning framework.
 - **MNIST pipeline**: end-to-end digit classification with a custom dataset loader and a two-layer network.
