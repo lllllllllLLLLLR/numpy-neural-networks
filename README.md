@@ -1,6 +1,16 @@
-# Neural networks from NumPy to PyTorch
+# Neural Networks and Gradient Checks in NumPy
 
 Follow the transition from array operations to trainable neural networks. The experiments cover convolutional image classifiers and variational autoencoders, connecting prediction with image generation.
+
+[Trace the convolution implementation](convolution.py) · [Project index](https://github.com/lllllllllLLLLLR/lllllllllLLLLLR#projects-by-research-area) · Mar – Apr 2026 source files · GitHub, Oct 2026
+
+![Gradient validation → Choose direction → Perturb weights → Estimate slope → Check derivative](docs/figures/method.svg)
+
+## What to check
+
+A classifier can learn even with a faulty gradient. Check each derivative against a reference under different strides and padding before interpreting held-out accuracy.
+
+Run `python -m unittest -v test_convolution` with NumPy and PyTorch. The checks run on CPU.
 
 ## Check gradients and train on digits
 
