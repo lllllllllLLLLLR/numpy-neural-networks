@@ -2,6 +2,12 @@
 
 Follow the transition from array operations to trainable neural networks. The experiments cover convolutional image classifiers and variational autoencoders, connecting prediction with image generation.
 
+## Check gradients and train on digits
+
+[The two-layer NumPy classifier](lab3_mnist.ipynb) checks the directional derivative of each weight matrix and bias vector before training. On the seed-42 stratified split of scikit-learn digits, it classified **347 of 360** held-out images correctly (96.39%) after 20 epochs. The training set contains 1,437 images. Run all cells with NumPy and scikit-learn installed.
+
+For a separate MNIST run, set `MNIST_NPZ` before starting Jupyter. Supply `x_train`, `x_test` (28 × 28 uint8 pixels) and `y_train`, `y_test` (integer class IDs). The score above covers only the bundled 8 × 8 dataset.
+
 ## Verify convolution on CPU
 
 [Convolution from pixels to gradients](lab6_cnn.ipynb) starts with a direct loop, switches to a vectorized [NumPy implementation](convolution.py) and checks gradients for the input, filters and bias against PyTorch. The test covers four stride and padding combinations with multichannel rectangular kernels.
@@ -16,7 +22,7 @@ Open the notebook in a Jupyter kernel using the same environment. No separate im
 ## What’s inside
 
 - **NumPy-first fundamentals**: linear classification, gradient descent and backpropagation implemented by hand before touching a deep learning framework.
-- **MNIST pipeline**: end-to-end digit classification with a custom dataset loader and a two-layer network.
+- **Digit recognition** with a two-layer network and optional MNIST input.
 - **CNN + PyTorch**: convolutional networks and the PyTorch `nn` / `optim` workflow on the same task.
 - **VAE**: training a variational autoencoder and visualising generated samples.
 - `dataset_loader.py` — shared MNIST loader used across the later labs.
@@ -37,10 +43,10 @@ jupyter lab
 |------|-------|
 | `lab1_numpy.ipynb` | NumPy reminder, vectorised operations, basic plots |
 | `lab2_linear_classification.ipynb` | Linear classification with a softmax / logistic model, gradient descent by hand |
-| `lab3_mnist.ipynb` | MNIST digit classification with a two-layer network |
+| `lab3_mnist.ipynb` | NumPy classifier with optional MNIST input |
 | `lab4_backprop_intro.ipynb` | Backpropagation on a small computational graph (graphviz visualisation) |
 | `lab5_backprop_vectors.ipynb` | Vectorised backpropagation through a fully-connected layer |
 | `lab6_cnn.ipynb` | Convolutional neural network from scratch (NumPy) |
 | `lab6_pytorch.ipynb` | CNN training with PyTorch `nn` |
 | `lab7_vae.ipynb` | Variational autoencoder in PyTorch, with generated sample grids |
-| `dataset_loader.py` | Shared MNIST loader used by labs 3, 5, 6, 7 |
+| `dataset_loader.py` | Legacy MNIST loader |
